@@ -57,3 +57,21 @@ elegir el cambio y no cuentan como prueba.
 | R3 | Afinar rescata | al menos 90 % de las salidas que fallan con 64 paradas |
 | R4 | El tamaño no importa | a lo sumo 1 diferencia en 4.800 salidas a escala 10 y 0,1 |
 | R5 | Cuesta poco | a lo sumo 10 % más ajustes locales que 2.1 en total |
+
+---
+
+# Cuarta ronda · ¿Hay un piso?
+
+Escrita antes de correr `src/arrugas.js` con sus semillas. Se ensayó con unas treinta curvas de otras semillas, que no
+cuentan. Idea del Capitán, su coeficiente de marco: dudar del enunciado. En lugar de "¿toda curva tiene un cuadrado?", se
+pregunta si el cuadrado más grande se achica cuando la curva se arruga sin fin. La comprobación usa la caja de las dos
+diagonales de Yui.
+
+**Curvas.** Cien por ángulo de arruga (20, 40 y 58 grados), semillas 20290001 en adelante, seis niveles de arrugas.
+
+| | Pronóstico | Se cumple si |
+|---|---|---|
+| S1 | El cuadrado aguanta | en el nivel 6, el lado mayor es al menos 0,7 veces el del nivel 0 en el 95 % de las curvas |
+| S2 | Deja de cambiar | entre los niveles 4 y 6, la mediana del cambio es menor que 1 % en cada ángulo |
+| S3 | La caja lo garantiza en el límite | en al menos 90 % de las curvas a 20 y 40 grados, y 75 % a 58 |
+| S4 | Hay un piso común | ningún lado mayor del nivel 6 baja de 0,2 veces el tamaño de la curva |
