@@ -7,6 +7,8 @@ Con la ayuda de **Yui (ChatGPT, OpenAI)** en la formulación, el código, las pr
 
 **Resultado principal.** En cinco curvas lisas y 24 salidas por curva, el control sin giro exploratorio consiguió 108/120 contactos dentro de tolerancia. Con dos vueltas disponibles consiguió 120/120 y repitió 120/120 en posiciones desplazadas. Son experimentos numéricos. La conjetura de Toeplitz en toda su generalidad queda fuera de lo demostrado.
 
+**Novedad · LAGA 2.1.** Probado en curvas que nunca había visto, con puntas, entrantes y polígonos al azar: 2.395 aciertos sobre 2.400 salidas, y al menos un cuadrado en las 400 curvas. Ya no depende del tamaño ni necesita una fórmula inversa. [Resultados, pronósticos fallados y límites](CURVAS-NUEVAS.md).
+
 🌐 **[Abrir el laboratorio interactivo](https://nicoconvoz.github.io/LAGA/)** · 📒 **[Informe](INFORME.md)** · 📊 **[Datos](datos/ensayos.csv)**
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25642634-1682D4.svg)](https://doi.org/10.5281/zenodo.25642634)
@@ -55,6 +57,7 @@ Para instalar la dependencia en un entorno de Python propio se puede usar `pytho
 - [datos/ensayos.csv](datos/ensayos.csv) conserva los 600 registros, incluidos los fallos. Se usan comas como separadores y punto decimal.
 - [datos/bidireccional.csv](datos/bidireccional.csv) describe los 101 valores de m. [datos/iteraciones.csv](datos/iteraciones.csv) contiene la traza de m = 1 desde el paso cero.
 - [datos/intervalos.txt](datos/intervalos.txt) reproduce las cotas de derivadas. [datos/entorno.txt](datos/entorno.txt) registra versiones y resultados.
+- [src/laga21.js](src/laga21.js) es LAGA 2.1. [datos/nuevas.csv](datos/nuevas.csv) y [datos/nuevas21.csv](datos/nuevas21.csv) registran las dos rondas con curvas nuevas.
 - [MANIFEST.sha256](MANIFEST.sha256) permite comprobar la integridad de los archivos originales del paquete mediante `sha256sum -c MANIFEST.sha256` en sistemas compatibles. Tras editar archivos, se debe regenerar u omitir el manifiesto anterior.
 
 ### Diccionario de ensayos.csv
