@@ -1,0 +1,39 @@
+{
+  "title": "LAGA 2.0: el cuadrado que gira y se contrae",
+  "description": "<p>Experimental geometry notebook on squares inscribed in plane curves. Two search strategies are compared on five smooth curves with 24 starting positions each: four points sliding along the curve (115/120 within tolerance) and a rigid square that rotates while it shrinks before a local fit (120/120 with two available turns, repeated 120/120 on shifted starts; 108/120 without exploratory rotation). Includes seven interactive pages, the 600 unfiltered trial records, a bidirectional diagonal search over 101 curves and a local existence check by interval arithmetic. It does not prove the Toeplitz square peg conjecture and claims no priority. Report and pages in Spanish.</p><p>Ideas and direction: Jesús Nicolás Astorga. AI assistance: Yui (ChatGPT, OpenAI) in the mathematical formulation, code, tests, visualizations and writing; Doc (Claude, Anthropic) in reproducing the results and preparing the publication.</p>",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "language": "spa",
+  "version": "2.0.0",
+  "creators": [
+    {
+      "name": "Astorga, Jesús Nicolás"
+    }
+  ],
+  "keywords": [
+    "experimental geometry",
+    "inscribed square problem",
+    "square peg problem",
+    "Toeplitz conjecture",
+    "numerical optimization",
+    "interval arithmetic",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://nicoconvoz.github.io/LAGA/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/nicoconvoz/LAGA",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "references": [
+    "Tao, Terence (2017). An integration approach to the Toeplitz square peg problem. arXiv:1611.07441.",
+    "Chambers, Gregory R. (2022). On the square peg problem. arXiv:2203.02613."
+  ],
+  "notes": "Contacto: ingenieriaaplicada@opendoors.com.ar"
+}

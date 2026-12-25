@@ -1,0 +1,5 @@
+reproduccion/
+__pycache__/
+.venv/
+.atl/
+.claude/

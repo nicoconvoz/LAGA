@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usás este trabajo, citá el software y el informe de Jesús Nicolás Astorga."
+title: "LAGA 2.0. El cuadrado que gira y se contrae"
+type: software
+authors:
+  - family-names: "Astorga"
+    given-names: "Jesús Nicolás"
+  - name: "Resources Open Doors S.A.S."
+license: Apache-2.0
+repository-code: "https://github.com/nicoconvoz/LAGA"
+url: "https://nicoconvoz.github.io/LAGA/"
+version: "2.0.0"
+date-released: "2026-12-25"
+keywords:
+  - "geometría experimental"
+  - "cuadrado inscrito"
+  - "optimización numérica"
