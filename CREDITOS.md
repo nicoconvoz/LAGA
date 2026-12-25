@@ -10,6 +10,6 @@ Las contribuciones de revisión o publicación posteriores se incorporarán cuan
 
 ## Cita sugerida
 
-Astorga, Jesús Nicolás (2026). *LAGA 2.0. El cuadrado que gira y se contrae*. Cuaderno de geometría experimental, código y datos, versión 2.0. Mendoza, Argentina.
+Astorga, Jesús Nicolás (2026). *LAGA 2.0. El cuadrado que gira y se contrae*. Cuaderno de geometría experimental, código y datos, versión 2.0. Mendoza, Argentina. https://doi.org/10.5281/zenodo.25642635
 
 Las referencias matemáticas se encuentran en el informe. La denominación LAGA se usa como nombre de trabajo.

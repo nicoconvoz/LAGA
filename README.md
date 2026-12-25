@@ -9,6 +9,7 @@ Con la ayuda de **Yui (ChatGPT, OpenAI)** en la formulación, el código, las pr
 
 🌐 **[Abrir el laboratorio interactivo](https://nicoconvoz.github.io/LAGA/)** · 📒 **[Informe](INFORME.md)** · 📊 **[Datos](datos/ensayos.csv)**
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25642634-1682D4.svg)](https://doi.org/10.5281/zenodo.25642634)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 ## Abrir el laboratorio
@@ -79,9 +80,11 @@ Los resultados se reprodujeron en un segundo entorno (Windows, Node.js 24.14.1, 
 
 ## Citar
 
+DOI de esta versión (v2.0.0): [10.5281/zenodo.25642635](https://doi.org/10.5281/zenodo.25642635) · DOI del proyecto, todas las versiones: [10.5281/zenodo.25642634](https://doi.org/10.5281/zenodo.25642634)
+
 ```
 Jesús Nicolás Astorga y Resources Open Doors S.A.S., "LAGA 2.0. El cuadrado que gira y se contrae", v2.0.0, 2026.
-https://github.com/nicoconvoz/LAGA
+https://doi.org/10.5281/zenodo.25642635
 ```
 
 ## Donaciones

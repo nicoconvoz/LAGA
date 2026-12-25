@@ -1,7 +1,7 @@
 # LAGA 2.0 · El cuadrado que gira y se contrae
 
 **Jesús Nicolás Astorga** · Mendoza, Argentina · 25 de diciembre de 2026  
-Cuaderno de geometría experimental. Versión 2.0. Asistencia de ChatGPT (Yui, OpenAI) en formulación, programación, pruebas y redacción.
+Cuaderno de geometría experimental. Versión 2.0. DOI [10.5281/zenodo.25642635](https://doi.org/10.5281/zenodo.25642635). Asistencia de ChatGPT (Yui, OpenAI) en formulación, programación, pruebas y redacción.
 
 ## Resumen
 
