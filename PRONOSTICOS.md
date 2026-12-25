@@ -38,3 +38,22 @@ antes, *quebrada*: polígonos simples de 12 vértices al azar, sin centro y sin 
 | Q3 | El tamaño deja de importar | a escala 10 y 0,1, a lo sumo 1 % de diferencia con escala 1 en cada familia |
 | Q4 | Sirve sin fórmula de la curva | al menos 90 % en quebradas |
 | Q5 | Girar todavía ayuda | 2.1 supera a 2.1 sin giro con p < 0,01 en suaves |
+
+---
+
+# Tercera ronda · LAGA 2.2
+
+Escrita después de ver los cinco fallos de 2.1 y antes de correr `src/nuevas22.js`. En los cinco había un cuadrado; el
+ajuste local caía en mínimos falsos. Más pasos de ajuste no rescataron ninguno, y 1.024 paradas en el mismo giro rescataron
+los cinco. LAGA 2.2 (`src/laga22.js`) usa 64 paradas y, sólo si falla, duplica hasta 1.024. Los cinco casos sirvieron para
+elegir el cambio y no cuentan como prueba.
+
+**Curvas.** Mil nuevas por familia, las mismas cuatro, semillas 20280001 en adelante; seis salidas por curva: 24.000.
+
+| | Pronóstico | Se cumple si |
+|---|---|---|
+| R1 | Casi no quedan fallos | acierta al menos 99,95 % de las salidas |
+| R2 | Todas las curvas entregan un cuadrado | ninguna de las 4.000 queda sin acierto |
+| R3 | Afinar rescata | al menos 90 % de las salidas que fallan con 64 paradas |
+| R4 | El tamaño no importa | a lo sumo 1 diferencia en 4.800 salidas a escala 10 y 0,1 |
+| R5 | Cuesta poco | a lo sumo 10 % más ajustes locales que 2.1 en total |

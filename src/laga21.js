@@ -68,4 +68,4 @@ function buscar(P,parametros,vueltas=2){
  }
  return {ok:false,j:64,R}
 }
-module.exports={buscar,curva,defecto}
+module.exports={buscar,curva,defecto,contacto,ajustar,PISO,CERCA,MINIMO,MUESTRAS}

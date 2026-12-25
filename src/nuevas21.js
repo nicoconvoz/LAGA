@@ -32,6 +32,7 @@ function hacer([f,c,s]){
  }
  return filas
 }
+module.exports={quebrada}
 if(!isMainThread&&workerData==='nuevas21')parentPort.on('message',k=>parentPort.postMessage([k,hacer(tareas[k])]))
 else if(require.main===module)(async()=>{
  const out=path.resolve(process.argv[2]||'reproduccion'),filas=[];fs.mkdirSync(out,{recursive:true});let sigue=0
