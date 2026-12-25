@@ -42,30 +42,35 @@ function signo(a,b){
  for(let i=0;i<=k;i++){s+=exp(l-m*log(2));l+=log(m-i)-log(i+1)}
  return Math.min(1,2*s)
 }
-if(require.main===module){
+const METODOS={LAGA1:i=>motor.four(i),N0:i=>motor.trial(i,0),N1:i=>motor.trial(i,1),N2:i=>motor.trial(i,2),azar:(i,R)=>sorteado(i,R)},ESCALAS=[.1,.5,1,2,10],BASE=20261225
+// Cada curva es una tarea con su propia semilla: el reparto entre procesos no cambia ningún número.
+const tareas=[];{let s=BASE;for(const [f,[,n]] of Object.entries(FAMILIAS))for(let c=0;c<n;c++)tareas.push([f,c,s++])}
+for(const e of ESCALAS)for(let c=0;c<50;c++)tareas.push(['escala',c,BASE+c,e])
+function hacer([f,c,s,e]){
+ const fila=(m,i,r)=>[f,c,m,i,e||1,+r.ok,r.j,r.ok&&r.z?r.z[2]*Math.SQRT2:'']
+ if(f==='escala'){poner(suave(azar(s)),e);return SALIDAS.map(i=>fila('N2',i,motor.trial(i,2)))}
+ poner(FAMILIAS[f][0](azar(s)))
+ return Object.entries(METODOS).flatMap(([m,buscar])=>{const R=azar(1e6+s+1);return SALIDAS.map(i=>fila(m,i,buscar(i,R)))})
+}
+async function correr(){
  const out=path.resolve(process.argv[2]||'reproduccion');fs.mkdirSync(out,{recursive:true})
- const filas=[],metodos={LAGA1:i=>motor.four(i),N0:i=>motor.trial(i,0),N1:i=>motor.trial(i,1),N2:i=>motor.trial(i,2),azar:(i,R)=>sorteado(i,R)}
- let semilla=20261225
- for(const [f,[hacer,n]] of Object.entries(FAMILIAS)){
-  const T0={},C={}
-  for(let c=0;c<n;c++){
-   const curva=hacer(azar(semilla++));poner(curva)
-   for(const [m,buscar] of Object.entries(metodos)){
-    const R=azar(1e6+semilla);let k=0
-    for(const i of SALIDAS){const s=buscar(i,R),ok=+s.ok;k+=ok;filas.push([f,c,m,i,1,ok,s.j,s.z?s.z[2]*Math.SQRT2:''])}
-    T0[m]=(T0[m]||0)+k;(C[m]??=[]).push(k)
-   }
-  }
-  console.log(f.padEnd(9),Object.entries(T0).map(([m,k])=>`${m} ${k}/${6*n}`).join(' · '))
+ const {Worker}=require('node:worker_threads'),n=require('node:os').availableParallelism(),filas=Array(tareas.length);let sigue=0
+ await Promise.all(Array.from({length:n},()=>new Promise((bien,mal)=>{
+  const w=new Worker(__filename,{workerData:"nuevas"}),dar=()=>{if(sigue<tareas.length)w.postMessage(sigue++);else{w.terminate();bien()}}
+  w.on('message',([k,r])=>{filas[k]=r;dar()});w.on('error',mal);dar()
+ })))
+ fs.writeFileSync(path.join(out,'nuevas.csv'),['familia,curva,metodo,indice,escala,exito,muestra,lado',...filas.flat().map(r=>r.join(','))].join('\n')+'\n')
+ for(const f of Object.keys(FAMILIAS)){
+  const C={};for(const [g,c,m,,,ok] of filas.flat())if(g===f)(C[m]??=[])[c]=(C[m][c]||0)+ok
+  console.log(f.padEnd(9),Object.entries(C).map(([m,v])=>`${m} ${v.reduce((x,y)=>x+y)}/${6*v.length}`).join(' · '))
   for(const [a,b] of [['N2','N0'],['N2','azar'],['N2','LAGA1']]){
-   let g=0,p=0;C[a].forEach((v,i)=>{g+=v>C[b][i];p+=v<C[b][i]});console.log(`          ${a} contra ${b}: mejor en ${g} curvas, peor en ${p}, p = ${signo(g,p).toExponential(1)}`)
+   let g=0,q=0;C[a].forEach((v,i)=>{g+=v>C[b][i];q+=v<C[b][i]});console.log(`          ${a} contra ${b}: mejor en ${g} curvas, peor en ${q}, p = ${signo(g,q).toExponential(1)}`)
   }
   console.log(`          curvas sin ningún acierto de N2: ${C.N2.filter(v=>!v).length}`)
  }
- for(const e of [.1,.5,1,2,10]){                     // las primeras 50 suaves, más chicas y más grandes
-  let k=0;for(let c=0;c<50;c++){poner(suave(azar(20261225+c)),e);for(const i of SALIDAS){const s=motor.trial(i,2);k+=+s.ok;filas.push(['escala',c,'N2',i,e,+s.ok,s.j,s.ok?s.z[2]*Math.SQRT2:''])}}
-  console.log(`escala ${e}: N2 ${k}/300`)
- }
- fs.writeFileSync(path.join(out,'nuevas.csv'),['familia,curva,metodo,indice,escala,exito,muestra,lado',...filas.map(r=>r.join(','))].join('\n')+'\n')
+ for(const e of ESCALAS)console.log(`escala ${e}: N2 ${filas.flat().filter(r=>r[0]==='escala'&&r[4]===e).reduce((s,r)=>s+r[5],0)}/300`)
 }
+const hilo=require('node:worker_threads')
+if(!hilo.isMainThread&&hilo.workerData==="nuevas")hilo.parentPort.on('message',k=>hilo.parentPort.postMessage([k,hacer(tareas[k])]))
+else if(require.main===module)correr()
 module.exports={motor,azar,poner,FAMILIAS,SALIDAS,sorteado,signo}

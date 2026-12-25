@@ -18,3 +18,23 @@ se parecen entre sí.
 | P3 | Lo que ayuda es variar la orientación, no el giro ordenado | N = 2 y azar difieren en menos de 2 puntos en las tres familias |
 | P4 | Las puntas cuestan más | N = 2 acierta menos en polígonos que en suaves |
 | P5 | Los radios fijos del barrido (1,65 a 0,20) atan el método a un tamaño | N = 2 baja del 50 % en escalas 0,1 y 10 |
+
+---
+
+# Segunda ronda · LAGA 2.1
+
+Escrita después de ver la primera ronda y antes de correr `src/nuevas21.js`. La primera mostró dónde se quiebra 2.0: en
+curvas con entrantes y al cambiar el tamaño. LAGA 2.1 (`src/laga21.js`) cambia dos cosas y conserva el resto: mide todos
+los largos contra el tamaño de la propia curva, y compara cada vértice con el punto **más cercano** del borde. Se ensayó
+con 48 curvas de la primera ronda, que por eso no cuentan como prueba. Queda congelada con estos pronósticos.
+
+**Curvas.** Cien nuevas por familia, semillas 20270001 en adelante: suaves, puntas, entrantes y una familia no usada
+antes, *quebrada*: polígonos simples de 12 vértices al azar, sin centro y sin inversa conocida.
+
+| | Pronóstico | Se cumple si |
+|---|---|---|
+| Q1 | 2.1 resuelve las entrantes | al menos 95 % de las salidas, y supera a 2.0 con p < 0,01 |
+| Q2 | No empeora donde 2.0 ya servía | en suaves y puntas, a lo sumo 1 punto por debajo de 2.0 |
+| Q3 | El tamaño deja de importar | a escala 10 y 0,1, a lo sumo 1 % de diferencia con escala 1 en cada familia |
+| Q4 | Sirve sin fórmula de la curva | al menos 90 % en quebradas |
+| Q5 | Girar todavía ayuda | 2.1 supera a 2.1 sin giro con p < 0,01 en suaves |
