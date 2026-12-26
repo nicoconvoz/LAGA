@@ -66,6 +66,31 @@ cuatro lados y sus dos diagonales. El menor cuadrado hallado tiene un lado de 0,
 **Los cinco fallos** son salidas sueltas: puntas 43, entrante 52, quebradas 13 (dos) y 89. En las cuatro curvas, otra
 salida encontró un cuadrado.
 
+## Tercera ronda · LAGA 2.2
+
+En los cinco fallos había un cuadrado: 64 paradas no alcanzaban para caer cerca. LAGA 2.2 ([src/laga22.js](src/laga22.js))
+duplica las paradas, hasta 1.024, sólo cuando no encuentra nada. Mil curvas nuevas por familia, seis salidas cada una:
+
+| Familia | 2.1 | **2.2** | Curvas con cuadrado hallado |
+|---|---:|---:|---:|
+| Suaves | 5.998 | **6.000** | 1.000 de 1.000 |
+| Puntas | 5.952 | **5.978** | 998 de 1.000 |
+| Entrantes | 5.998 | **6.000** | 1.000 de 1.000 |
+| Quebradas | 5.976 | **5.992** | 1.000 de 1.000 |
+| Total | 23.924 | **23.970 de 24.000** | 3.998 de 4.000 |
+
+| | Pronóstico | Resultado |
+|---|---|---|
+| R1 | 99,95 % de las salidas | **Falla:** 99,88 % |
+| R2 | Un cuadrado en cada curva | **Falla:** faltan dos |
+| R3 | Afinar rescata el 90 % de los fallos | **Falla:** 46 de 76, el 61 % |
+| R4 | El tamaño no importa | **Se cumple:** ninguna diferencia en 4.800 |
+| R5 | A lo sumo 10 % más de ajustes | **Falla:** 44 % más; casi todo se gasta en las salidas que igual fallan |
+
+**Las dos curvas que faltaban también tienen cuadrado.** Son las puntas 96 y 603. Con 4.000 arranques de centro, tamaño y
+ángulo al azar apareció en unos 880, y siempre el mismo. El barrido gira y se contrae alrededor de un centro fijo; en esas dos
+curvas hace falta mover también el centro.
+
 ## Qué no demuestra
 
 Son curvas suaves por tramos, para las que la existencia del cuadrado ya se conoce en gran medida. **Aquí se prueba que el
@@ -82,7 +107,9 @@ bidireccional. Todos coinciden.
 ```sh
 node src/nuevas.js      # primera ronda, unos 2 minutos con 4 hilos
 node src/nuevas21.js    # segunda ronda, alrededor de un minuto y medio
+node src/probar22.js    # prueba de LAGA 2.2
+node src/nuevas22.js    # tercera ronda, unos tres minutos y medio
 ```
 
-Escriben en reproduccion/. Los registros completos, con los fallos, están en [datos/nuevas.csv](datos/nuevas.csv) y
-[datos/nuevas21.csv](datos/nuevas21.csv). El método está en [src/laga21.js](src/laga21.js).
+Escriben en reproduccion/. Los registros completos, con los fallos, están en [datos/nuevas.csv](datos/nuevas.csv),
+[datos/nuevas21.csv](datos/nuevas21.csv) y [datos/nuevas22.csv](datos/nuevas22.csv). El método está en [src/laga21.js](src/laga21.js).

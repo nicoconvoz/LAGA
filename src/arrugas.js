@@ -98,17 +98,17 @@ function vueltas(v,f,a0,a1,b0,b1,tol,l){
 }
 // Busca una caja alrededor de cada cuadrado hallado y devuelve el mayor lado mínimo comprobado.
 function comprobar(v,L,cerca,alfa){
- const n=v.length,f=firmar(v,cerca);let l=0,mejor=0,giro=0;for(let i=0;i<n;i++)l=max(l,hypot(v[(i+1)%n][0]-v[i][0],v[(i+1)%n][1]-v[i][1]))
+ const n=v.length,f=firmar(v,cerca);let l=0,mejor=0,giro=0,cual=null;for(let i=0;i<n;i++)l=max(l,hypot(v[(i+1)%n][0]-v[i][0],v[(i+1)%n][1]-v[i][1]))
  const tol=l*(1+tan(alfa/2)/2)*1.0001,lejos=(k,w)=>{let d=0;for(let i=k-w;i<=k+w;i++)d=max(d,hypot(v[((i%n)+n)%n][0]-v[k][0],v[((i%n)+n)%n][1]-v[k][1]));return d+l}
  for(const z of L)for(const [i,j] of [[0,2],[1,3]]){
   const a=z.k[i],c=z.k[j],D=hypot(v[a][0]-v[c][0],v[a][1]-v[c][1]),A=[],C=[];for(let w=8;w<n/6;w*=2){A.push([w,lejos(a,w)]);C.push([w,lejos(c,w)])}
   for(const [w,p] of A)for(const [u,q] of C){
    if(w>2*u||u>2*w)continue
    const piso=(D-p-q)/Math.SQRT2;if(piso<=mejor)continue
-   const g=vueltas(v,f,a-w,a+w,c-u,c+u,tol,l);if(g){mejor=piso;giro=g}
+   const g=vueltas(v,f,a-w,a+w,c-u,c+u,tol,l);if(g){mejor=piso;giro=g;cual=[a-w,a+w,c-u,c+u]}
   }
  }
- return [mejor,giro]
+ return [mejor,giro,cual]
 }
 // Los hijos de un cuadrado: al arrugar, cada vértice puede pasar a cualquiera de los cuatro tramos nuevos o a un vecino.
 // Son 6^4 combinaciones y cada una es un sistema lineal: se resuelven todas.
@@ -150,4 +150,4 @@ else if(require.main===module)(async()=>{
    console.log(`  nivel ${n}: tramos ${med(t.map(r=>r[n][3]))} · lado mayor: mínimo ${min(...L).toFixed(3)}, mediana ${med([...L]).toFixed(3)} · respecto del nivel 0: mínimo ${min(...t.map(r=>r[n][5]/r[0][5])).toFixed(2)}, mediana ${med(t.map(r=>r[n][5]/r[0][5])).toFixed(2)}`)}
   const c=t.map(r=>r[NIVELES][6]).filter(x=>x>0);console.log(`  comprobadas hasta el límite: ${c.length}/${N} · lado garantizado: mínimo ${min(...c).toFixed(3)}, mediana ${med(c).toFixed(3)}`)}
 })()
-module.exports={base,arrugar,indice,buscar,vertices,firmar,vueltas,comprobar}
+module.exports={base,arrugar,indice,buscar,vertices,firmar,vueltas,comprobar,hijos}

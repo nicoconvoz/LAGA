@@ -7,7 +7,9 @@ Con la ayuda de **Yui (ChatGPT, OpenAI)** en la formulación, el código, las pr
 
 **Resultado principal.** En cinco curvas lisas y 24 salidas por curva, el control sin giro exploratorio consiguió 108/120 contactos dentro de tolerancia. Con dos vueltas disponibles consiguió 120/120 y repitió 120/120 en posiciones desplazadas. Son experimentos numéricos. La conjetura de Toeplitz en toda su generalidad queda fuera de lo demostrado.
 
-**Novedad · LAGA 2.1.** Probado en curvas que nunca había visto, con puntas, entrantes y polígonos al azar: 2.395 aciertos sobre 2.400 salidas, y al menos un cuadrado en las 400 curvas. Ya no depende del tamaño ni necesita una fórmula inversa. [Resultados, pronósticos fallados y límites](CURVAS-NUEVAS.md).
+**Novedad · El cuadrado aguanta.** Trescientas curvas que se arrugan sin fin, y en las trescientas queda garantizado un cuadrado que no se achica hasta desaparecer. [Cómo se comprobó y qué no dice](ARRUGAS.md).
+
+**LAGA 2.1.** Probado en curvas que nunca había visto, con puntas, entrantes y polígonos al azar: 2.395 aciertos sobre 2.400 salidas, y al menos un cuadrado en las 400 curvas. Ya no depende del tamaño ni necesita una fórmula inversa. [Resultados, pronósticos fallados y límites](CURVAS-NUEVAS.md).
 
 🌐 **[Abrir el laboratorio interactivo](https://nicoconvoz.github.io/LAGA/)** · 📒 **[Informe](INFORME.md)** · 📊 **[Datos](datos/ensayos.csv)**
 
