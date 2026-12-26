@@ -1,12 +1,12 @@
 'use strict'
-// Las curvas de la tercera ronda en las que 2.2 no halló ningún cuadrado, según datos/nuevas22.csv, con LAGA 2.4: el mismo giro que
-// se contrae y las mismas seis salidas. Uso: node src/rescate.js
-const fs=require('node:fs'),path=require('node:path'),{azar,FAMILIAS,SALIDAS,motor}=require('./nuevas.js'),{quebrada}=require('./nuevas21.js'),{buscar}=require('./laga24.js')
+// Las curvas de la tercera ronda en las que 2.2 no halló ningún cuadrado, según datos/nuevas22.csv, y la que dejó afuera 2.4 en la
+// sexta, con LAGA 2.5: el mismo giro que se contrae y las mismas seis salidas. Uso: node src/rescate.js
+const fs=require('node:fs'),path=require('node:path'),{azar,FAMILIAS,SALIDAS,motor}=require('./nuevas.js'),{quebrada}=require('./nuevas21.js'),{buscar}=require('./laga25.js')
 const ORDEN=['suave','puntas','entrante','quebrada'],H={suave:FAMILIAS.suave[0],puntas:FAMILIAS.puntas[0],entrante:FAMILIAS.entrante[0],quebrada},T=2*Math.PI
-const ok=new Map();for(const l of fs.readFileSync(path.join(__dirname,'../datos/nuevas22.csv'),'utf8').trim().split('\n').slice(1)){const [f,c,e,,x]=l.split(',');if(e==='1')ok.set(f+','+c,(ok.get(f+','+c)||0)+ +x)}
+const ok=new Map();for(const [v,base] of [['22',20280001],['24',20320001]])for(const l of fs.readFileSync(path.join(__dirname,`../datos/nuevas${v}.csv`),'utf8').trim().split('\n').slice(1)){const [f,c,e,,x]=l.split(',');const k=[f,c,base].join();if(e==='1')ok.set(k,(ok.get(k)||0)+ +x)}
 const faltan=[...ok].filter(([,n])=>!n).map(([k])=>k.split(','));let salvadas=0
-for(const [f,c] of faltan){
- const P=H[f](azar(20280001+1000*ORDEN.indexOf(f)+ +c)).P;let n=0
+for(const [f,c,b] of faltan){
+ const P=H[f](azar(+b+1000*ORDEN.indexOf(f)+ +c)).P;let n=0
  for(const i of SALIDAS){
   const r=buscar(P,motor.seed(i));if(!r.ok)continue
   const p=r.puntos,d=(a,b)=>Math.hypot(p[a][0]-p[b][0],p[a][1]-p[b][1]),l=d(0,1)                 // cuatro lados y dos diagonales
@@ -15,4 +15,4 @@ for(const [f,c] of faltan){
  }
  if(n)salvadas++
 }
-console.log('curvas',ok.size,'· con cuadrado según 2.2',ok.size-faltan.length,'· salvadas con 2.4',salvadas,'· sin cuadrado',faltan.length-salvadas)
+console.log('curvas',ok.size,'· con cuadrado según 2.2 y 2.4',ok.size-faltan.length,'· salvadas con 2.5',salvadas,'· sin cuadrado',faltan.length-salvadas)

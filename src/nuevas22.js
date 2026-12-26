@@ -1,10 +1,10 @@
 'use strict'
-// LAGA 2.2, o 2.4 si se pide, en mil curvas nuevas por familia. Pronósticos en PRONOSTICOS.md.
-// Uso: node src/nuevas22.js [carpeta] [22 o 24]
+// LAGA 2.2, 2.4 o 2.5 en mil curvas nuevas por familia. Pronósticos en PRONOSTICOS.md.
+// Uso: node src/nuevas22.js [carpeta] [22, 24 o 25]
 // Con 64 paradas 2.2 es exactamente 2.1 (src/probar22.js), así que una sola corrida mide a las dos.
 const fs=require('node:fs'),path=require('node:path'),{Worker,isMainThread,parentPort,workerData}=require('node:worker_threads')
-const {motor,azar,FAMILIAS,SALIDAS}=require('./nuevas.js'),{quebrada}=require('./nuevas21.js'),V=isMainThread?(process.argv[3]||'22'):workerData.version||'22',{buscar}=require(V==='24'?'./laga24.js':'./laga22.js')
-const F={suave:FAMILIAS.suave[0],puntas:FAMILIAS.puntas[0],entrante:FAMILIAS.entrante[0],quebrada},N=1000,ESCALADAS=100,BASE=V==='24'?20320001:20280001,tareas=[]
+const {motor,azar,FAMILIAS,SALIDAS}=require('./nuevas.js'),{quebrada}=require('./nuevas21.js'),V=isMainThread?(process.argv[3]||'22'):workerData.version||'22',{buscar}=require(`./laga${V}.js`)
+const F={suave:FAMILIAS.suave[0],puntas:FAMILIAS.puntas[0],entrante:FAMILIAS.entrante[0],quebrada},N=1000,ESCALADAS=100,BASE={22:20280001,24:20320001,25:20330001}[V],tareas=[]
 for(const f of Object.keys(F))for(let c=0;c<N;c++)tareas.push([f,c,BASE+tareas.length])
 function hacer([f,c,s]){
  const P=F[f](azar(s)).P,filas=[]

@@ -31,6 +31,7 @@ const vertices=([x,y,r,a])=>[0,1,2,3].map(i=>[x+r*cos(a+i*CUARTO),y+r*sin(a+i*CU
 // Distancia con signo de cada vértice a la recta tangente en su punto más cercano: cuatro ecuaciones para cuatro
 // incógnitas. Sobre el borde vale cero; en una punta se usa la distancia.
 function contacto(C,q){
+ if(C.contacto)return C.contacto(q)                  // una curva puede traer su propia medida (LAGA 2.5)
  const t=[],e=[],h=1e-6
  for(const [x,y] of vertices(q)){
   const s=C.cercano(x,y),[a,b]=C.P(s),[u,v]=C.P(s+h),[c,d]=C.P(s-h),tx=u-c,ty=v-d,l=hypot(tx,ty)||1,dx=x-a,dy=y-b,n=(dx*ty-dy*tx)/l,m=hypot(dx,dy)

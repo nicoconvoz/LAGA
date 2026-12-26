@@ -100,3 +100,17 @@ los fallos de la tercera ronda. Mil curvas nuevas por familia, semillas 20320001
 | U1 | Todas las curvas entregan un cuadrado | las 4.000 |
 | U2 | Pocas salidas sueltas fallan | acierta al menos 99,9 % |
 | U3 | El tamaño no importa | a lo sumo 1 diferencia en 4.800 salidas a escala 10 y 0,1 |
+
+---
+
+# Séptima ronda · LAGA 2.5
+
+Escrita después de ver la sexta: 2.4 dejó una curva de 4.000 sin cuadrado, otra vez por medir mal la distancia en una punta fina.
+LAGA 2.5 mide sobre la forma de la curva y no sobre su parámetro, y se probó antes contra polígonos exactos. Curvas nuevas, semillas
+20330001 en adelante. Es la última corrección de esta serie: el resultado se publica como salga.
+
+| | Pronóstico | Se cumple si |
+|---|---|---|
+| V1 | Todas las curvas entregan un cuadrado | las 4.000 |
+| V2 | Pocas salidas sueltas fallan | acierta al menos 99,9 % |
+| V3 | El tamaño no importa | a lo sumo 1 diferencia en 4.800 salidas a escala 10 y 0,1 |
