@@ -11,6 +11,8 @@ Con la ayuda de **Yui (ChatGPT, OpenAI)** en la formulación, el código, las pr
 
 **Auditoría.** Yui repitió las mediciones, escribió un segundo verificador y encontró un error que ya está corregido. [Informe](AUDITORIA-LAGA.md) · [Explorar los certificados y las salidas](https://nicoconvoz.github.io/LAGA/auditoria-laga.html).
 
+**Un cuarto de vuelta.** Un cuadrado relleno que gira 90° sobre su centro cubre el disco entero, con [demostración](giro/README.md). [Moverlo](https://nicoconvoz.github.io/LAGA/giro/LAGA-Giro.html) · [Los 300 cuadrados juntos](https://nicoconvoz.github.io/LAGA/giro/LAGA-300.html). Es geometría elemental y no prueba la conjetura de Toeplitz.
+
 **El giro que se contrae las encontró todas.** En 4.000 curvas que nunca había visto, con puntas, entrantes y polígonos al azar, LAGA 2.5 halló un cuadrado en las 4.000, a cualquier tamaño. Ya no depende del tamaño ni necesita una fórmula inversa. [Resultados, pronósticos fallados y límites](CURVAS-NUEVAS.md).
 
 🌐 **[Abrir el laboratorio interactivo](https://nicoconvoz.github.io/LAGA/)** · 📒 **[Informe](INFORME.md)** · 📊 **[Datos](datos/ensayos.csv)**
