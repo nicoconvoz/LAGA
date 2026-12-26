@@ -8,9 +8,11 @@ rondas. Los [pronósticos](PRONOSTICOS.md) se guardaron en git antes de cada cor
 
 ## Resumen
 
-- **Se salvaron todas: las 4.000 curvas de la última ronda entregaron su cuadrado,** y siempre con el cuadrado que gira y se
-  contrae. LAGA 2.2 lo encontró en 3.998. Las dos restantes fallaban por un error al medir la distancia a la curva. Corregido
-  (LAGA 2.4), aparece desde las seis salidas, con las 64 paradas de siempre.
+- **Se salvaron todas: 4.000 de 4.000.** En curvas que nunca había visto, el cuadrado que gira y se contrae (LAGA 2.5) encontró
+  un cuadrado en cada una: suaves, con puntas, con entrantes y polígonos al azar. Acertó 23.987 de 24.000 salidas, y a escala 10 y
+  0,1 da lo mismo.
+- **Hubo que calibrar la medida, no cambiar el giro.** Las tres curvas que se le habían escapado a 2.2 y 2.4, entre 8.000, tenían su
+  cuadrado apoyado en el borde: se medía mal la distancia en las puntas finas. Con 2.5 aparecen desde las seis salidas.
 - **LAGA 2.0 no estaba hecho a medida de sus cinco curvas.** En 400 curvas nuevas, suaves y con puntas, acertó 2.370 de
   2.400 salidas. Sin giro exploratorio, 1.884.
 - **Se quebraba en dos lugares:** curvas con entrantes (275 de 600) y cambios de tamaño (0 de 300 si la curva es diez
@@ -105,9 +107,39 @@ cercanos y no cambia nada más.
 **Curvas con cuadrado hallado: 3.998 + 2 = 4.000 de 4.000.** Cada uno se comprobó con sus cuatro lados y sus dos diagonales.
 
 De las 30 salidas que fallaban con 2.2, 2.4 rescata 13. Las 17 restantes son salidas sueltas de curvas que ya tenían cuadrado desde
-otra. La corrección se encontró mirando estos fallos y no se midió todavía en curvas nuevas: los 4.000 suman las dos versiones, no
-son un resultado de 2.4 sola. *Corrección:* hasta la versión 2.3.0 este documento decía que en estas dos curvas hacía falta mover el
-centro. Era un diagnóstico equivocado.
+otra. *Corrección:* hasta la versión 2.3.0 este documento decía que en estas dos curvas hacía falta mover el centro. Era un
+diagnóstico equivocado.
+
+## Sexta ronda · LAGA 2.4 sola
+
+En otras 4.000 curvas nuevas acertó 23.980 de 24.000 salidas (99,92 %) y halló cuadrado en **3.999**. Falló el pronóstico U1, que
+pedía todas; se cumplieron los otros dos. La que faltó, la puntas 753, mostró que la corrección era incompleta: si la punta cabe entera
+entre dos muestras, mirar más intervalos no alcanza.
+
+## Séptima ronda · LAGA 2.5, calibrada
+
+[src/laga25.js](src/laga25.js) deja de medir sobre el parámetro de la curva y mide sobre su forma. La parte en tramos casi rectos: donde
+se quiebra, los tramos se achican hasta encerrar la punta. El giro, las paradas y el ajuste son los mismos.
+
+**Calibración.** Se contrastó con el polígono exacto de 400 curvas con puntas, en 120.000 puntos, la mitad cerca de una punta. Ningún
+adentro y afuera confundidos. El peor error de distancia es 0,0002; con 2.4 era 0,24.
+
+**Medición.** Cuatro mil curvas nuevas, seis salidas cada una:
+
+| Familia | Con 64 paradas | **2.5** | Curvas con cuadrado |
+|---|---:|---:|---:|
+| Suaves | 5.991 | **6.000** | 1.000 de 1.000 |
+| Puntas | 5.977 | **5.995** | 1.000 de 1.000 |
+| Entrantes | 5.995 | **5.999** | 1.000 de 1.000 |
+| Quebradas | 5.976 | **5.993** | 1.000 de 1.000 |
+| Total | 23.939 | **23.987 de 24.000** | **4.000 de 4.000** |
+
+Se cumplieron los tres pronósticos: todas las curvas, más de 99,9 % de las salidas y ninguna diferencia en 4.800 a escala 10 y 0,1. Los
+13 fallos son salidas sueltas; en cada una de esas curvas, otra salida encontró el cuadrado.
+
+**Qué significa ese 100 %.** Es una medición, no una garantía para toda curva: con cero fallos en 4.000, la proporción de curvas que se
+le escapan podría llegar a 0,075 % (95 % de confianza). La primera mirada es cada 0,03 grados de parámetro, y una púa más fina podría
+pasar inadvertida.
 
 ## Qué no demuestra
 
@@ -127,8 +159,12 @@ node src/nuevas.js      # primera ronda, unos 2 minutos con 4 hilos
 node src/nuevas21.js    # segunda ronda, alrededor de un minuto y medio
 node src/probar22.js    # prueba de LAGA 2.2
 node src/nuevas22.js    # tercera ronda, unos tres minutos y medio
-node src/rescate.js     # las dos curvas que faltaban, segundos
+node src/nuevas22.js reproduccion 24   # sexta ronda, unos siete minutos
+node src/nuevas22.js reproduccion 25   # séptima ronda, unos tres minutos
+node src/probar25.js    # calibración de la medida, segundos
+node src/rescate.js     # las tres curvas que se habían escapado, segundos
 ```
 
 Escriben en reproduccion/. Los registros completos, con los fallos, están en [datos/nuevas.csv](datos/nuevas.csv),
-[datos/nuevas21.csv](datos/nuevas21.csv) y [datos/nuevas22.csv](datos/nuevas22.csv). El método está en [src/laga21.js](src/laga21.js).
+[datos/nuevas21.csv](datos/nuevas21.csv), [datos/nuevas22.csv](datos/nuevas22.csv), [datos/nuevas24.csv](datos/nuevas24.csv) y
+[datos/nuevas25.csv](datos/nuevas25.csv). El método está en [src/laga21.js](src/laga21.js), [src/laga22.js](src/laga22.js) y [src/laga25.js](src/laga25.js).
