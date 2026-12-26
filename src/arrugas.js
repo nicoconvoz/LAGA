@@ -123,27 +123,30 @@ function hijos(v,s,cerca,R){
  return o
 }
 function hacer([g,c,s]){
- const A=azar(s),alfa=g*PI/180,filas=[];let v=base(A,alfa),antes=[];const x0=v.reduce((a,p)=>a+p[0],0)/v.length,y0=v.reduce((a,p)=>a+p[1],0)/v.length,R=max(...v.map(p=>hypot(p[0]-x0,p[1]-y0)))
+ const A=azar(s),alfa=g*PI/180,filas=[],bits=[],moneda=()=>{const x=A();bits.push(x<.5?1:0);return x};let receta;let v=base(A,alfa),antes=[];const inicio=v,x0=v.reduce((a,p)=>a+p[0],0)/v.length,y0=v.reduce((a,p)=>a+p[1],0)/v.length,R=max(...v.map(p=>hypot(p[0]-x0,p[1]-y0)))
  for(let n=0;n<=NIVELES;n++){
   const cerca=indice(v),hall=new Map(),pone=z=>hall.set([...z.k].sort((a,b)=>a-b).join(),z),va=q=>{const z=buscar(v,cerca,q,R);if(z)pone(z)}
   for(const s of antes)hijos(v,s,cerca,R).forEach(pone)
   for(let i=0;i<(n<4?SALIDAS:SALIDAS/10);i++){const r=R*(.05+.95*A()),a=T*A();va([x0+R*(A()-.5),y0+R*(A()-.5),r*cos(a),r*sin(a)])}
   const L=[...hall.values()].sort((a,b)=>hypot(b.q[2],b.q[3])-hypot(a.q[2],a.q[3]));antes=L.slice(0,PADRES)
-  const [piso,g2]=n===NIVELES?comprobar(v,L,cerca,alfa):[0,0]
+  const [piso,g2,cual]=n===NIVELES?comprobar(v,L,cerca,alfa):[0,0]
   filas.push([g,c,n,v.length,L.length,L.length?Math.SQRT2*hypot(L[0].q[2],L[0].q[3])/R:0,piso/R,g2])
-  if(n<NIVELES)v=arrugar(v,alfa,A)
+  if(n<NIVELES)v=arrugar(v,alfa,moneda);else receta={angulo:g,curva:c,base:inicio,radio:R,caja:cual}
  }
+ receta.lados=(bits.join('').match(/.{1,4}/g)||[]).map(x=>parseInt(x.padEnd(4,'0'),2).toString(16)).join('')
+ filas.receta=JSON.stringify(receta)
  return filas
 }
-if(!isMainThread&&workerData==='arrugas')parentPort.on('message',t=>parentPort.postMessage(hacer(t)))
+if(!isMainThread&&workerData==='arrugas')parentPort.on('message',t=>{const r=hacer(t);parentPort.postMessage([r,r.receta])})
 else if(require.main===module)(async()=>{
- const out=path.resolve(process.argv[2]||'reproduccion'),BASE=+(process.argv[3]||20290001),N=+(process.argv[4]||100),tareas=[],todo=[];fs.mkdirSync(out,{recursive:true})
+ const out=path.resolve(process.argv[2]||'reproduccion'),BASE=+(process.argv[3]||20290001),N=+(process.argv[4]||100),tareas=[],todo=[],cajas=[];fs.mkdirSync(out,{recursive:true})
  for(const g of ANGULOS)for(let c=0;c<N;c++)tareas.push([g,c,BASE+tareas.length]);let sigue=0
  await Promise.all(Array.from({length:require('node:os').availableParallelism()},()=>new Promise((bien,mal)=>{
   const w=new Worker(__filename,{workerData:'arrugas'});let k;const dar=()=>{if(sigue<tareas.length)w.postMessage(tareas[k=sigue++]);else{w.terminate();bien()}}
-  w.on('message',r=>{todo[k]=r;dar()});w.on('error',mal);dar()
+  w.on('message',([r,z])=>{todo[k]=r;cajas[k]=z;dar()});w.on('error',mal);dar()
  })))
  fs.writeFileSync(path.join(out,'arrugas.csv'),['angulo,curva,nivel,tramos,cuadrados,lado_mayor,lado_minimo_comprobado,vueltas',...todo.flat().map(r=>r.join(','))].join('\n')+'\n')
+ fs.writeFileSync(path.join(out,'cajas.jsonl'),cajas.join('\n')+'\n')   // receta exacta de cada curva, para src/intervalos.js
  const med=a=>a.sort((x,y)=>x-y)[a.length>>1]
  for(const g of ANGULOS){const t=todo.filter(r=>r[0][0]===g);console.log(`ángulo ${g}`)
   for(let n=0;n<=NIVELES;n++){const L=t.map(r=>r[n][5])

@@ -75,3 +75,15 @@ diagonales de Yui.
 | S2 | Deja de cambiar | entre los niveles 4 y 6, la mediana del cambio es menor que 1 % en cada ángulo |
 | S3 | La caja lo garantiza en el límite | en al menos 90 % de las curvas a 20 y 40 grados, y 75 % a 58 |
 | S4 | Hay un piso común | ningún lado mayor del nivel 6 baja de 0,2 veces el tamaño de la curva |
+
+---
+
+# Quinta ronda · La garantía con intervalos
+
+Escrita antes de correr `src/intervalos.js` sobre las 300 curvas de la cuarta ronda; se ensayó con otras 18. Es una verificación,
+no curvas nuevas.
+
+| | Pronóstico | Se cumple si |
+|---|---|---|
+| T1 | La garantía resiste el redondeo | se verifican las 300 |
+| T2 | Es la misma garantía | mismas vueltas, y lado mínimo a menos de 1 % del publicado, en cada curva |
