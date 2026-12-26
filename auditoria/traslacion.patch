@@ -1,0 +1,26 @@
+--- a/src/laga25.js
++++ b/src/laga25.js
+@@ -6,7 +6,8 @@
+ const GRUESO=[.5,.25,.75],FINO=Array.from({length:15},(_,i)=>(i+1)/16)   // primera mirada: 720·16 lugares, uno cada 0,03 grados
+ function curva(P){
+  const X=new Float64Array(MUESTRAS),Y=new Float64Array(MUESTRAS),cx=[],cy=[],ct=[];let R=0
+- for(let i=0;i<MUESTRAS;i++){[X[i],Y[i]]=P(i*T/MUESTRAS);R=max(R,abs(X[i]),abs(Y[i]))}
++ for(let i=0;i<MUESTRAS;i++){[X[i],Y[i]]=P(i*T/MUESTRAS);R=max(R,abs(X[i]-X[0]),abs(Y[i]-Y[0]))}
++ if(!(R>0&&Number.isFinite(R)))throw new RangeError("Extensión muestreada inválida")
+  function partir(s,a,b,t,c,d,n){
+   const u=c-a,w=d-b,l=hypot(u,w)
+   if(n&&l>1e-9*R)for(const f of n===50?FINO:GRUESO){
+@@ -41,7 +42,12 @@
+   if(z.punta){
+    // el quiebre se mide entre los tramos vecinos de verdad, salteando los diminutos que encierran a la punta
+    const corto=i=>hypot(A[i+1]-A[i],B[i+1]-B[i])<1e-6*R;let i=z.punta<0?(k+n-1)%n:k,j=z.punta<0?k:(k+1)%n
+-   while(corto(i))i=(i+n-1)%n;while(corto(j))j=(j+1)%n
++   let pasos=0
++   while(corto(i)&&pasos<n){i=(i+n-1)%n;pasos++}
++   if(pasos===n)throw new RangeError("Sin segmento de referencia")
++   pasos=0
++   while(corto(j)&&pasos<n){j=(j+1)%n;pasos++}
++   if(pasos===n)throw new RangeError("Sin segmento de referencia")
+    const u=A[i+1]-A[i],w=B[i+1]-B[i],r=A[j+1]-A[j],v=B[j+1]-B[j],l=hypot(u,w)*hypot(r,v),c=(u*v-w*r)/l
+    if(abs(c)>.05||u*r+w*v<0)return {t:z.s,e:c*giro>0?z.d:-z.d}   // quiebre de más de 3 grados
+   }

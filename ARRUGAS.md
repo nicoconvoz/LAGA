@@ -24,11 +24,16 @@ El lado se mide contra el tamaño de la curva: la distancia de su centro al vér
 | Ángulo de la arruga | Lado mayor respecto de la curva sin arrugar | Cambio del nivel 4 al 6 (mediana) | Con garantía en el límite | Menor lado garantizado |
 |---:|---:|---:|---:|---:|
 | 20° | mediana 1,00; mínimo 0,83 | 0,02 % | **100 de 100** | 0,242 |
-| 40° | mediana 1,01; mínimo 0,68 | 0,04 % | **100 de 100** | 0,306 |
+| 40° | mediana 1,01; mínimo 0,68 | 0,04 % | **100 de 100** | 0,305 |
 | 58° | mediana 1,06; mínimo 0,84 | 0,09 % | **100 de 100** | 0,435 |
 
 **El cuadrado aguanta.** Las primeras arrugas lo corren un poco y las siguientes casi no lo tocan. Se cumplieron los cuatro
 pronósticos.
+
+**Segundo control.** Yui escribió otro verificador, con aritmética entera y otro recorrido ([auditoria/entero.py](auditoria/entero.py)).
+Confirma las 300 cajas, con el mismo giro y pisos algo mayores: 0,242, 0,306 y 0,437. De 400 cajas alteradas a propósito rechazó 393; en
+las 7 restantes la garantía se sostiene al medirla por otra vía. [Auditoría completa](AUDITORIA-LAGA.md). Los menores lados de la
+tabla se truncan hacia abajo; hasta la versión 2.5.0 el de 40° figuraba redondeado hacia arriba, 0,306.
 
 ## Por qué se puede hablar del límite
 
@@ -103,6 +108,7 @@ node src/probar_garantia.js    # el intento de romper la garantía, menos de dos
 node src/intervalos.js         # la garantía con intervalos, segundos
 node src/probar_intervalos.js  # pruebas del verificador
 node src/anillo.js             # curvas ya cubiertas por el teorema del anillo
+python auditoria/entero.py datos/cajas.jsonl control.csv   # segundo verificador, unos 20 segundos
 ```
 
 Los registros están en [datos/arrugas.csv](datos/arrugas.csv) y las recetas exactas en [datos/cajas.jsonl](datos/cajas.jsonl).

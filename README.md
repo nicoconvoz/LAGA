@@ -9,6 +9,8 @@ Con la ayuda de **Yui (ChatGPT, OpenAI)** en la formulación, el código, las pr
 
 **Novedad · El cuadrado aguanta.** Trescientas curvas que se arrugan sin fin, y en las trescientas queda garantizado un cuadrado que no se achica hasta desaparecer. La garantía está verificada con aritmética de intervalos. [Cómo se comprobó y qué no dice](ARRUGAS.md).
 
+**Auditoría.** Yui repitió las mediciones, escribió un segundo verificador y encontró un error que ya está corregido. [Informe](AUDITORIA-LAGA.md) · [Explorar los certificados y las salidas](https://nicoconvoz.github.io/LAGA/auditoria-laga.html).
+
 **El giro que se contrae las encontró todas.** En 4.000 curvas que nunca había visto, con puntas, entrantes y polígonos al azar, LAGA 2.5 halló un cuadrado en las 4.000, a cualquier tamaño. Ya no depende del tamaño ni necesita una fórmula inversa. [Resultados, pronósticos fallados y límites](CURVAS-NUEVAS.md).
 
 🌐 **[Abrir el laboratorio interactivo](https://nicoconvoz.github.io/LAGA/)** · 📒 **[Informe](INFORME.md)** · 📊 **[Datos](datos/ensayos.csv)**

@@ -137,6 +137,12 @@ adentro y afuera confundidos. El peor error de distancia es 0,0002; con 2.4 era 
 Se cumplieron los tres pronósticos: todas las curvas, más de 99,9 % de las salidas y ninguna diferencia en 4.800 a escala 10 y 0,1. Los
 13 fallos son salidas sueltas; en cada una de esas curvas, otra salida encontró el cuadrado.
 
+**Corrección posterior a la versión 2.5.0.** La auditoría de Yui encontró que la medida podía no terminar si la curva está muy lejos del
+origen: el tamaño se tomaba de las coordenadas y no de la curva. Con cuatro curvas de prueba, la búsqueda completa se colgó en una a
+distancia 20.000 y en las cuatro a 1.000.000. Con su arreglo terminan todas y hallan su cuadrado. Las 4.000 curvas estaban centradas:
+repetidas con el arreglo, las 28.800 clasificaciones de éxito y fallo son las mismas
+([datos/nuevas25-parche.csv](datos/nuevas25-parche.csv)). La tabla de arriba es la medición original, hecha con la versión 2.5.0.
+
 **Qué significa ese 100 %.** Es una medición, no una garantía para toda curva: con cero fallos en 4.000, la proporción de curvas que se
 le escapan podría llegar a 0,075 % (95 % de confianza). La primera mirada es cada 0,03 grados de parámetro, y una púa más fina podría
 pasar inadvertida.

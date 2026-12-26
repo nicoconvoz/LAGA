@@ -1,0 +1,11 @@
+--- a/src/arrugas.js
++++ b/src/capturar.js
+@@ -129,7 +129,7 @@
+   for(const s of antes)hijos(v,s,cerca,R).forEach(pone)
+   for(let i=0;i<(n<4?SALIDAS:SALIDAS/10);i++){const r=R*(.05+.95*A()),a=T*A();va([x0+R*(A()-.5),y0+R*(A()-.5),r*cos(a),r*sin(a)])}
+   const L=[...hall.values()].sort((a,b)=>hypot(b.q[2],b.q[3])-hypot(a.q[2],a.q[3]));antes=L.slice(0,PADRES)
+-  const [piso,g2,cual]=n===NIVELES?comprobar(v,L,cerca,alfa):[0,0]
++  if(!L.length)throw Error("sin testigo"); const pp=vertices(L[0].q),err=max(...pp.map(p=>cerca(...p)[1]))/R;if(err>1e-8)throw Error("residuo"); fs.writeFileSync("visual/"+g+"-"+c+"-"+n+".json",JSON.stringify([pp,err]));const [piso,g2,cual]=n===NIVELES?comprobar(v,L,cerca,alfa):[0,0]
+   filas.push([g,c,n,v.length,L.length,L.length?Math.SQRT2*hypot(L[0].q[2],L[0].q[3])/R:0,piso/R,g2])
+   if(n<NIVELES)v=arrugar(v,alfa,moneda);else receta={angulo:g,curva:c,base:inicio,radio:R,caja:cual}
+  }

@@ -15,3 +15,10 @@ for(let s=700000;s<700400;s++){
  errores.push(e);peor=Math.max(peor,e)
 }
 errores.sort((a,b)=>a-b);assert(peor<1e-3);console.log('mediciones',total,'· signos mal 0 · peor error',peor.toExponential(1),'(en 2.4:',peor4.toExponential(1)+') · mediana',errores[200].toExponential(1))
+// Una curva lejos del origen: la búsqueda completa tiene que terminar y hallar su cuadrado. Va en otro proceso, con límite de tiempo.
+const {spawnSync}=require('node:child_process')
+for(const lejos of [20000,1e6]){
+ const p=`const N=require('./nuevas.js'),V=require('./laga25.js');for(const [f,s] of [['suave',1],['puntas',2],['puntas',5],['entrante',3]]){const P=N.FAMILIAS[f][0](N.azar(20330001+s)).P;if(!V.buscar(t=>{const [a,b]=P(t);return [a+${lejos},b-${lejos/2}]},N.motor.seed(8)).ok)process.exit(1)}`
+ const r=spawnSync(process.execPath,['-e',p],{cwd:__dirname,timeout:20000,encoding:'utf8'});assert(!r.error,'no termina a '+lejos);assert.strictEqual(r.status,0,r.stderr)
+}
+console.log('curvas a 20.000 y 1.000.000 del origen: terminan y hallan cuadrado')
