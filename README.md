@@ -1,4 +1,4 @@
-# LAGA 2.5 · El cuadrado que gira y se contrae
+# LAGA 2.6 · El cuadrado que gira y se contrae
 
 Jesús Nicolás Astorga · Mendoza, Argentina · 25 de diciembre de 2026  
 Con la ayuda de **Yui (ChatGPT, OpenAI)** en la formulación, el código, las pruebas y la redacción.
@@ -89,11 +89,11 @@ Los resultados se reprodujeron en un segundo entorno (Windows, Node.js 24.14.1, 
 
 ## Citar
 
-DOI de esta versión (v2.5.1): [10.5281/zenodo.25644481](https://doi.org/10.5281/zenodo.25644481) · DOI de la v2.5.0: [10.5281/zenodo.25643924](https://doi.org/10.5281/zenodo.25643924) · DOI de la v2.3.0: [10.5281/zenodo.25643556](https://doi.org/10.5281/zenodo.25643556) · DOI de la v2.2.0: [10.5281/zenodo.25643414](https://doi.org/10.5281/zenodo.25643414) · DOI de la v2.0.0: [10.5281/zenodo.25642635](https://doi.org/10.5281/zenodo.25642635) · DOI del proyecto, todas las versiones: [10.5281/zenodo.25642634](https://doi.org/10.5281/zenodo.25642634)
+DOI de la v2.5.1: [10.5281/zenodo.25644481](https://doi.org/10.5281/zenodo.25644481) · DOI de la v2.5.0: [10.5281/zenodo.25643924](https://doi.org/10.5281/zenodo.25643924) · DOI de la v2.3.0: [10.5281/zenodo.25643556](https://doi.org/10.5281/zenodo.25643556) · DOI de la v2.2.0: [10.5281/zenodo.25643414](https://doi.org/10.5281/zenodo.25643414) · DOI de la v2.0.0: [10.5281/zenodo.25642635](https://doi.org/10.5281/zenodo.25642635) · DOI del proyecto, todas las versiones: [10.5281/zenodo.25642634](https://doi.org/10.5281/zenodo.25642634)
 
 ```
-Jesús Nicolás Astorga y Resources Open Doors S.A.S., "LAGA 2.5. El cuadrado aguanta", v2.5.1, 2026.
-https://doi.org/10.5281/zenodo.25644481
+Jesús Nicolás Astorga y Resources Open Doors S.A.S., "LAGA 2.6. El cuadrado aguanta", v2.6.0, 2026.
+https://doi.org/10.5281/zenodo.25642634
 ```
 
 ## Donaciones
