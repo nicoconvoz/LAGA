@@ -1,4 +1,4 @@
-# LAGA frente a curvas que nunca vio · y LAGA 2.1
+# LAGA frente a curvas que nunca vio
 
 25 de diciembre de 2026. Idea y dirección: Jesús Nicolás Astorga. LAGA 2.0: con la ayuda de Yui (ChatGPT, OpenAI).
 Esta prueba y la versión 2.1: con la ayuda de Doc (Claude, Anthropic).
@@ -8,6 +8,9 @@ rondas. Los [pronósticos](PRONOSTICOS.md) se guardaron en git antes de cada cor
 
 ## Resumen
 
+- **Se salvaron todas: las 4.000 curvas de la última ronda entregaron su cuadrado,** y siempre con el cuadrado que gira y se
+  contrae. LAGA 2.2 lo encontró en 3.998. Las dos restantes fallaban por un error al medir la distancia a la curva. Corregido
+  (LAGA 2.4), aparece desde las seis salidas, con las 64 paradas de siempre.
 - **LAGA 2.0 no estaba hecho a medida de sus cinco curvas.** En 400 curvas nuevas, suaves y con puntas, acertó 2.370 de
   2.400 salidas. Sin giro exploratorio, 1.884.
 - **Se quebraba en dos lugares:** curvas con entrantes (275 de 600) y cambios de tamaño (0 de 300 si la curva es diez
@@ -87,9 +90,24 @@ duplica las paradas, hasta 1.024, sólo cuando no encuentra nada. Mil curvas nue
 | R4 | El tamaño no importa | **Se cumple:** ninguna diferencia en 4.800 |
 | R5 | A lo sumo 10 % más de ajustes | **Falla:** 44 % más; casi todo se gasta en las salidas que igual fallan |
 
-**Las dos curvas que faltaban también tienen cuadrado.** Son las puntas 96 y 603. Con 4.000 arranques de centro, tamaño y
-ángulo al azar apareció en unos 880, y siempre el mismo. El barrido gira y se contrae alrededor de un centro fijo; en esas dos
-curvas hace falta mover también el centro.
+### Las dos que faltaban, salvadas · LAGA 2.4
+
+Son las puntas 96 y 603. **El giro no tenía la culpa, sino la regla con que se medía.** Para hallar el punto más cercano se tomaba la
+muestra más próxima de la curva y se afinaba alrededor. En una punta fina, esa muestra puede estar del otro lado: una esquina que
+ya tocaba el borde figuraba a 0,02 o 0,04 de distancia. LAGA 2.4 ([src/laga24.js](src/laga24.js)) compara los tres intervalos más
+cercanos y no cambia nada más.
+
+| Curva | 2.2 | **2.4** | Paradas |
+|---|---:|---:|---:|
+| Puntas 96 | 0 de 6 salidas | **6 de 6** | 64 |
+| Puntas 603 | 0 de 6 salidas | **6 de 6** | 64 |
+
+**Curvas con cuadrado hallado: 3.998 + 2 = 4.000 de 4.000.** Cada uno se comprobó con sus cuatro lados y sus dos diagonales.
+
+De las 30 salidas que fallaban con 2.2, 2.4 rescata 13. Las 17 restantes son salidas sueltas de curvas que ya tenían cuadrado desde
+otra. La corrección se encontró mirando estos fallos y no se midió todavía en curvas nuevas: los 4.000 suman las dos versiones, no
+son un resultado de 2.4 sola. *Corrección:* hasta la versión 2.3.0 este documento decía que en estas dos curvas hacía falta mover el
+centro. Era un diagnóstico equivocado.
 
 ## Qué no demuestra
 
@@ -109,6 +127,7 @@ node src/nuevas.js      # primera ronda, unos 2 minutos con 4 hilos
 node src/nuevas21.js    # segunda ronda, alrededor de un minuto y medio
 node src/probar22.js    # prueba de LAGA 2.2
 node src/nuevas22.js    # tercera ronda, unos tres minutos y medio
+node src/rescate.js     # las dos curvas que faltaban, segundos
 ```
 
 Escriben en reproduccion/. Los registros completos, con los fallos, están en [datos/nuevas.csv](datos/nuevas.csv),
