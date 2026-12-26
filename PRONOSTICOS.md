@@ -87,3 +87,16 @@ no curvas nuevas.
 |---|---|---|
 | T1 | La garantía resiste el redondeo | se verifican las 300 |
 | T2 | Es la misma garantía | mismas vueltas, y lado mínimo a menos de 1 % del publicado, en cada curva |
+
+---
+
+# Sexta ronda · LAGA 2.4 sola
+
+Escrita antes de correr `src/nuevas22.js` con la opción 24. LAGA 2.4 corrige la medida del punto más cercano; se encontró mirando
+los fallos de la tercera ronda. Mil curvas nuevas por familia, semillas 20320001 en adelante; seis salidas por curva: 24.000.
+
+| | Pronóstico | Se cumple si |
+|---|---|---|
+| U1 | Todas las curvas entregan un cuadrado | las 4.000 |
+| U2 | Pocas salidas sueltas fallan | acierta al menos 99,9 % |
+| U3 | El tamaño no importa | a lo sumo 1 diferencia en 4.800 salidas a escala 10 y 0,1 |

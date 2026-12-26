@@ -1,9 +1,10 @@
 'use strict'
-// LAGA 2.2 en mil curvas nuevas por familia. Pronósticos en PRONOSTICOS.md. Uso: node src/nuevas22.js [carpeta]
+// LAGA 2.2, o 2.4 si se pide, en mil curvas nuevas por familia. Pronósticos en PRONOSTICOS.md.
+// Uso: node src/nuevas22.js [carpeta] [22 o 24]
 // Con 64 paradas 2.2 es exactamente 2.1 (src/probar22.js), así que una sola corrida mide a las dos.
 const fs=require('node:fs'),path=require('node:path'),{Worker,isMainThread,parentPort,workerData}=require('node:worker_threads')
-const {motor,azar,FAMILIAS,SALIDAS}=require('./nuevas.js'),{quebrada}=require('./nuevas21.js'),{buscar}=require('./laga22.js')
-const F={suave:FAMILIAS.suave[0],puntas:FAMILIAS.puntas[0],entrante:FAMILIAS.entrante[0],quebrada},N=1000,ESCALADAS=100,BASE=20280001,tareas=[]
+const {motor,azar,FAMILIAS,SALIDAS}=require('./nuevas.js'),{quebrada}=require('./nuevas21.js'),V=isMainThread?(process.argv[3]||'22'):workerData.version||'22',{buscar}=require(V==='24'?'./laga24.js':'./laga22.js')
+const F={suave:FAMILIAS.suave[0],puntas:FAMILIAS.puntas[0],entrante:FAMILIAS.entrante[0],quebrada},N=1000,ESCALADAS=100,BASE=V==='24'?20320001:20280001,tareas=[]
 for(const f of Object.keys(F))for(let c=0;c<N;c++)tareas.push([f,c,BASE+tareas.length])
 function hacer([f,c,s]){
  const P=F[f](azar(s)).P,filas=[]
@@ -17,22 +18,22 @@ function hacer([f,c,s]){
  }
  return filas
 }
-if(!isMainThread&&workerData==='nuevas22')parentPort.on('message',k=>parentPort.postMessage([k,hacer(tareas[k])]))
+if(!isMainThread&&workerData.corrida==='nuevas22')parentPort.on('message',k=>parentPort.postMessage([k,hacer(tareas[k])]))
 else if(require.main===module)(async()=>{
  const out=path.resolve(process.argv[2]||'reproduccion'),todo=[];fs.mkdirSync(out,{recursive:true});let sigue=0
  await Promise.all(Array.from({length:require('node:os').availableParallelism()},()=>new Promise((bien,mal)=>{
-  const w=new Worker(__filename,{workerData:'nuevas22'}),dar=()=>{if(sigue<tareas.length)w.postMessage(sigue++);else{w.terminate();bien()}}
+  const w=new Worker(__filename,{workerData:{corrida:'nuevas22',version:V}}),dar=()=>{if(sigue<tareas.length)w.postMessage(sigue++);else{w.terminate();bien()}}
   w.on('message',([k,r])=>{todo[k]=r;dar()});w.on('error',mal);dar()
  })))
- const filas=todo.flat();fs.writeFileSync(path.join(out,'nuevas22.csv'),['familia,curva,escala,indice,exito,paradas,ajustes_64,ajustes,lado_relativo',...filas.map(r=>r.join(','))].join('\n')+'\n')
+ const filas=todo.flat();fs.writeFileSync(path.join(out,`nuevas${V}.csv`),['familia,curva,escala,indice,exito,paradas,ajustes_64,ajustes,lado_relativo',...filas.map(r=>r.join(','))].join('\n')+'\n')
  let a=0,b=0
  for(const f of Object.keys(F)){
   const r=filas.filter(v=>v[0]===f&&v[2]===1),v21=r.filter(v=>v[4]&&v[5]===64).length,ok=r.filter(v=>v[4]),por={};for(const v of ok)por[v[5]]=(por[v[5]]||0)+1
   for(const v of r){a+=v[6];b+=v[7]}
-  console.log(f.padEnd(9),`2.1: ${v21}/${r.length} · 2.2: ${ok.length}/${r.length} · curvas sin ninguno: ${N-new Set(ok.map(v=>v[1])).size} · por paradas ${JSON.stringify(por)}`)
+  console.log(f.padEnd(9),`con 64 paradas: ${v21}/${r.length} · 2.${V[1]}: ${ok.length}/${r.length} · curvas sin ninguno: ${N-new Set(ok.map(v=>v[1])).size} · por paradas ${JSON.stringify(por)}`)
   for(const v of r)if(!v[4])console.log('   falla',f,v[1],'salida',v[3])
  }
  const base=new Map(filas.filter(v=>v[2]===1).map(v=>[v[0]+v[1]+'/'+v[3],v[4]]));let dif=0,tot=0
  for(const v of filas)if(v[2]!==1){tot++;dif+=base.get(v[0]+v[1]+'/'+v[3])!==v[4]}
- console.log(`escala 10 y 0,1: ${dif} diferencias en ${tot} · ajustes 2.2 / 2.1: ${(b/a).toFixed(3)}`)
+ console.log(`escala 10 y 0,1: ${dif} diferencias en ${tot} · ajustes respecto de 64 paradas: ${(b/a).toFixed(3)}`)
 })()
