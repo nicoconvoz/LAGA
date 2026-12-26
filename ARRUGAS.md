@@ -44,13 +44,25 @@ también en la curva límite. Como los dos arcos están separados, su lado tiene
 En las 105 el cuadrado seguía dentro de su caja, con el lado prometido. Una primera versión de esta prueba no halló uno: la
 búsqueda lo había pasado por alto, y partiendo la caja apareció.
 
+## Qué ya se sabía
+
+Se buscó después de publicar la versión 2.2.0.
+
+- **El mecanismo es conocido.** [Chambers (2022)](https://arxiv.org/abs/2203.02613) demuestra que una curva cercana a otra suave,
+  de curvatura acotada, tiene un cuadrado inscripto. También lo demuestra para toda curva que rodea un anillo con R/r ≤ 1 + √2.
+- **Ese segundo teorema ya cubre 24 de nuestras 300 curvas**, al menos: 16 de 20°, 7 de 40° y 1 de 58° (`node src/anillo.js`). En
+  ellas la existencia no es novedad. Las otras 276 no entran en ese anillo.
+- **El copo de Koch clásico** ya estaba resuelto, por su simetría. Las curvas de aquí se arrugan hacia lados al azar.
+- **No se encontró** un trabajo con esta garantía, curva por curva, para polígonos arrugados al azar. La búsqueda fue corta:
+  faltó leer el panorama de Matschke (2014), que incluye condiciones generales que podrían abarcarlas. **No se afirma prioridad.**
+
 ## Qué no dice
 
 - **No demuestra la conjetura de Toeplitz.** Garantiza un cuadrado en cada una de estas 300 curvas y en cualquier forma de
   seguir arrugándolas con la misma regla. No abarca toda curva imaginable.
 - Las cuentas se hicieron con la precisión común de la máquina, con márgenes muy superiores a su error. Para una demostración
   formal habría que repetirlas con aritmética de intervalos.
-- El argumento de contar vueltas es conocido en topología. No se revisó si el resultado para estas curvas ya está publicado.
+- El argumento de contar vueltas es conocido en topología.
 - A partir de 60° los tramos pueden cruzarse, y no se midió.
 
 ## Reproducir
@@ -59,6 +71,7 @@ búsqueda lo había pasado por alto, y partiendo la caja apareció.
 node src/probar_arrugas.js     # pruebas del banco, segundos
 node src/arrugas.js            # las 300 curvas, unos dos minutos y medio con 4 hilos
 node src/probar_garantia.js    # el intento de romper la garantía, menos de dos minutos
+node src/anillo.js             # curvas ya cubiertas por el teorema del anillo
 ```
 
 Los registros están en [datos/arrugas.csv](datos/arrugas.csv).
