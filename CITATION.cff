@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si usás este trabajo, citá el software y el informe de Jesús Nicolás Astorga."
-title: "LAGA 2.2. El cuadrado aguanta"
+title: "LAGA 2.3. El cuadrado aguanta"
 type: software
 authors:
   - family-names: "Astorga"
@@ -9,7 +9,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/nicoconvoz/LAGA"
 url: "https://nicoconvoz.github.io/LAGA/"
-version: "2.2.0"
+version: "2.3.0"
 doi: "10.5281/zenodo.25642634"
 date-released: "2026-12-25"
 keywords:
