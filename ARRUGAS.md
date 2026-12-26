@@ -44,6 +44,37 @@ también en la curva límite. Como los dos arcos están separados, su lado tiene
 En las 105 el cuadrado seguía dentro de su caja, con el lado prometido. Una primera versión de esta prueba no halló uno: la
 búsqueda lo había pasado por alto, y partiendo la caja apareció.
 
+## La garantía, con el error de cada cuenta
+
+La primera comprobación usaba la precisión común de la máquina. [src/intervalos.js](src/intervalos.js) la repite por otro camino:
+lee la receta de cada curva y su caja, no usa la búsqueda y guarda cada número entre dos cotas. **Verificó las 300**, con las mismas
+vueltas y el mismo lado hasta la undécima cifra. Los dos pronósticos se cumplieron. Con esto, para cada una de las 300 curvas:
+
+> **Enunciado.** La curva límite que resulta de seguir arrugando el polígono del nivel 6 con la misma regla, hacia los lados que se
+> quiera, contiene los cuatro vértices de un cuadrado de lado mayor que el que figura en
+> [datos/intervalos_arrugas.csv](datos/intervalos_arrugas.csv).
+
+**Argumento.**
+
+1. *Cada tramo queda encerrado.* Un tramo de largo l y todas sus arrugas futuras están en el rombo que lo tiene por diagonal, con
+   ángulo α/2 a cada lado y semialtura h = l·tan(α/2)/2. Los rombos de los cuatro tramos nuevos caben en el del tramo original si
+   α ≤ 60°: los vértices exteriores de los inclinados caen justo sobre su borde. Se repite en cada nivel. La curva límite se deforma
+   en el polígono sin salir de los rombos.
+2. *El signo no cambia.* Si un punto está a más de h del polígono, está fuera de todos los rombos: queda adentro o afuera de las dos
+   curvas por igual.
+3. *El borde de la caja.* A y C recorren arcos de la curva límite. Los vértices del nivel 6 ya no se mueven, así que se conocen A y C
+   en cada uno. Al avanzar k tramos, B y D se corren a lo sumo k·l/√2. Si una de esas esquinas empieza a más de h + k·l/√2 del polígono,
+   su signo se mantiene en todo el avance.
+4. *Las vueltas.* El borde se cubre con avances así. En cada uno, el par de distancias con signo vive en uno de cuatro semiplanos.
+   Pasar de uno a otro vecino es un cuarto de vuelta, y a uno opuesto no se puede. La suma da un número entero de vueltas, sin
+   calcular ángulos.
+5. *Conclusión.* Si ese número no es cero, el par se anula dentro de la caja: B y D están en la curva, igual que A y C. Los dos arcos
+   están separados, y eso acota el lado desde abajo.
+
+Es una demostración asistida por computadora: depende de que el programa sea correcto y de que la máquina redondee según la norma
+IEEE 754. Nadie ajeno al proyecto la revisó. El verificador se probó contra 120.000 operaciones exactas y 1.200 cajas al azar, de las
+que rechazó 1.048.
+
 ## Qué ya se sabía
 
 Se buscó después de publicar la versión 2.2.0.
@@ -60,8 +91,6 @@ Se buscó después de publicar la versión 2.2.0.
 
 - **No demuestra la conjetura de Toeplitz.** Garantiza un cuadrado en cada una de estas 300 curvas y en cualquier forma de
   seguir arrugándolas con la misma regla. No abarca toda curva imaginable.
-- Las cuentas se hicieron con la precisión común de la máquina, con márgenes muy superiores a su error. Para una demostración
-  formal habría que repetirlas con aritmética de intervalos.
 - El argumento de contar vueltas es conocido en topología.
 - A partir de 60° los tramos pueden cruzarse, y no se midió.
 
@@ -71,7 +100,9 @@ Se buscó después de publicar la versión 2.2.0.
 node src/probar_arrugas.js     # pruebas del banco, segundos
 node src/arrugas.js            # las 300 curvas, unos dos minutos y medio con 4 hilos
 node src/probar_garantia.js    # el intento de romper la garantía, menos de dos minutos
+node src/intervalos.js         # la garantía con intervalos, segundos
+node src/probar_intervalos.js  # pruebas del verificador
 node src/anillo.js             # curvas ya cubiertas por el teorema del anillo
 ```
 
-Los registros están en [datos/arrugas.csv](datos/arrugas.csv).
+Los registros están en [datos/arrugas.csv](datos/arrugas.csv) y las recetas exactas en [datos/cajas.jsonl](datos/cajas.jsonl).
