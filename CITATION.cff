@@ -9,7 +9,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/nicoconvoz/LAGA"
 url: "https://nicoconvoz.github.io/LAGA/"
-version: "2.5.0"
+version: "2.5.1"
 doi: "10.5281/zenodo.25642634"
 date-released: "2026-12-25"
 keywords:

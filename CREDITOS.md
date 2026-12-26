@@ -10,6 +10,6 @@ Las contribuciones de revisión o publicación posteriores se incorporarán cuan
 
 ## Cita sugerida
 
-Astorga, Jesús Nicolás (2026). *LAGA 2.5. El cuadrado aguanta*. Cuaderno de geometría experimental, código y datos, versión 2.5. Mendoza, Argentina. https://doi.org/10.5281/zenodo.25643924
+Astorga, Jesús Nicolás (2026). *LAGA 2.5. El cuadrado aguanta*. Cuaderno de geometría experimental, código y datos, versión 2.5.1. Mendoza, Argentina. https://doi.org/10.5281/zenodo.25642634
 
 Las referencias matemáticas se encuentran en el informe. La denominación LAGA se usa como nombre de trabajo.
